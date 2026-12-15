@@ -14,7 +14,7 @@ class OnboardingManager(
     }
 
     val isComplete: Boolean
-        get() = preferences.getBoolean(KEY_COMPLETE, false)
+        get() = preferences.getBoolean(KEY_COMPLETE, true)
 
     fun complete() {
         preferences.edit { putBoolean(KEY_COMPLETE, true) }
