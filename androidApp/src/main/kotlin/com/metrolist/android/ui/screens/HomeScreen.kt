@@ -23,11 +23,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-// SONIC: new imports for the account pop-up
-import androidx.compose.foundation.layout.height
-import androidx.compose.material3.Surface
-import androidx.compose.ui.window.Dialog
-import com.metrolist.shared.ui.account.AccountScreen
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -38,7 +33,6 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
@@ -184,8 +178,6 @@ fun HomeScreen(
 
     var selectedMenuItem by remember { mutableStateOf<YTItem?>(null) }
     var showSpeedDialSurpriseMenu by remember { mutableStateOf(false) }
-    // SONIC: switch for the account pop-up
-    var showAccount by remember { mutableStateOf(false) }
     val authManager = remember { AuthManager() }
     var isRefreshing by remember { mutableStateOf(false) }
     val showTopRefreshIndicator = isRefreshing || uiState.isRefreshing
@@ -415,36 +407,14 @@ fun HomeScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    SmallFloatingActionButton(
+                    // SONIC: recognition button sits where the shuffle button used to be
+                    FloatingActionButton(
                         onClick = onNavigateToRecognition,
-                        shape = RoundedCornerShape(8.dp),
-                        containerColor = MaterialTheme.colorScheme.primaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                        shape = RoundedCornerShape(12.dp),
                     ) {
                         Icon(
                             imageVector = MetrolistIcons.Outlined.AudioCapture,
                             contentDescription = stringResource(Res.string.recognize_music),
-                        )
-                    }
-                    // SONIC: account button
-                    SmallFloatingActionButton(
-                        onClick = { showAccount = true },
-                        shape = RoundedCornerShape(8.dp),
-                        containerColor = MaterialTheme.colorScheme.primaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                    ) {
-                        Icon(
-                            imageVector = MetrolistIcons.Outlined.AccountCircle,
-                            contentDescription = "Account",
-                        )
-                    }
-                    FloatingActionButton(
-                        onClick = ::shuffleHomeContent,
-                        shape = RoundedCornerShape(12.dp),
-                    ) {
-                        Icon(
-                            imageVector = MetrolistIcons.Rounded.Shuffle,
-                            contentDescription = stringResource(Res.string.shuffle),
                         )
                     }
                 }
@@ -461,18 +431,6 @@ fun HomeScreen(
         onSongMetadataUpdated = viewModel.shared::updateSongMetadata,
         active = rootActive,
     )
-
-    // SONIC: account pop-up
-    if (showAccount) {
-        Dialog(onDismissRequest = { showAccount = false }) {
-            Surface(
-                modifier = Modifier.fillMaxWidth().height(460.dp),
-                shape = RoundedCornerShape(24.dp),
-            ) {
-                AccountScreen(onClose = { showAccount = false })
-            }
-        }
-    }
 
     PopupVisibility(visible = rootActive && showSpeedDialSurpriseMenu) {
         HomeSpeedDialSurpriseMenu(
