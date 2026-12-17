@@ -725,7 +725,7 @@ class Settings(
     var discordRpcShowArtistIcon by preference(true)
     var discordAdvancedMode by preference(false)
     var discordActivityType by preference("2")
-    var discordActivityName by preference("")
+    var discordActivityName by preference("Sonic Music")
     var discordStateTemplate by preference("{artist.name}")
     var discordDetailsTemplate by preference("{song.name}")
     var discordAlbumTemplate by preference(DiscordAlbumTemplateKey, "{album.name}")
