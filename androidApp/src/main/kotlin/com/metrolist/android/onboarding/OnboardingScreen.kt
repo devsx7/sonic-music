@@ -85,17 +85,10 @@ internal fun OnboardingScreen(
     val pages =
         remember(hasLegacyInstallation, libraryStartedFresh) {
             buildList {
-                add(OnboardingPage.WELCOME)
-                if (hasLegacyInstallation && !libraryStartedFresh) add(OnboardingPage.MIGRATION)
-                if (hasLegacyInstallation && !libraryStartedFresh) add(OnboardingPage.MIGRATION_COMPLETE)
-                if (isCrashReportingAvailable()) add(OnboardingPage.CRASH_REPORTS)
                 add(OnboardingPage.NOTIFICATIONS)
-                add(OnboardingPage.LANGUAGE_LYRICS)
-                add(OnboardingPage.PLAYBACK)
-                add(OnboardingPage.FINISH)
             }
         }
-    var currentPageName by rememberSaveable { mutableStateOf(OnboardingPage.WELCOME.name) }
+    var currentPageName by rememberSaveable { mutableStateOf(OnboardingPage.NOTIFICATIONS.name) }
     var sendCrashReports by rememberSaveable { mutableStateOf(false) }
     var startingFresh by rememberSaveable { mutableStateOf(false) }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
