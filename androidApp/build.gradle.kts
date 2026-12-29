@@ -267,7 +267,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.metrolist.music"
+        applicationId = "com.devsx7.sonic"
         minSdk = 24
         targetSdk = 37
         versionCode = 156
