@@ -45,7 +45,6 @@ enum class AppIcon(
         aliasName = "MainActivityOriginal",
         labelRes = Res.string.app_icon_original,
         previewRes = R.drawable.ic_launcher_foreground,
-        previewBackgroundRes = R.drawable.app_icon_original_background,
         enabledByDefault = true,
     ),
     AURUM_DARK(
