@@ -1040,23 +1040,23 @@
     <!-- Translators: Name of the app’s original icon in the icon picker. -->
     <string name="app_icon_original">Original</string>
     <!-- Translators: Name of an alternate app icon in the icon picker. -->
-    <string name="app_icon_aurum_dark">Aurum Dark</string>
+    <string name="app_icon_aurum_dark">Purple</string>
     <!-- Translators: Name of an alternate app icon in the icon picker. -->
-    <string name="app_icon_aurum_light">Aurum Light</string>
+    <string name="app_icon_aurum_light">Blue</string>
     <!-- Translators: Name of an alternate app icon in the icon picker. -->
-    <string name="app_icon_haze_dark">Haze Dark</string>
+    <string name="app_icon_haze_dark">Green</string>
     <!-- Translators: Name of an alternate app icon in the icon picker. -->
-    <string name="app_icon_haze_light">Haze Light</string>
+    <string name="app_icon_haze_light">Red</string>
     <!-- Translators: Name of an alternate app icon in the icon picker. -->
-    <string name="app_icon_leap_dark">Leap Dark</string>
+    <string name="app_icon_leap_dark">White</string>
     <!-- Translators: Name of an alternate app icon in the icon picker. -->
-    <string name="app_icon_leap_light">Leap Light</string>
+    <string name="app_icon_leap_light">Lavender</string>
     <!-- Translators: Name of an alternate app icon in the icon picker. -->
-    <string name="app_icon_metromallow">Metromallow</string>
+    <string name="app_icon_metromallow">Orange</string>
     <!-- Translators: Name of an alternate app icon in the icon picker. -->
-    <string name="app_icon_pride_aurora">Pride Aurora</string>
+    <string name="app_icon_pride_aurora">Teal</string>
     <!-- Translators: Name of an alternate app icon in the icon picker. -->
-    <string name="app_icon_pride_spectrum">Pride Spectrum</string>
+    <string name="app_icon_pride_spectrum">Midnight</string>
     <!-- Translators: Name of an alternate app icon in the icon picker. -->
     <string name="app_icon_static">Static</string>
     <!-- Translators: Name of an alternate app icon in the icon picker. -->
