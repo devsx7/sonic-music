@@ -306,7 +306,7 @@ internal fun CommunitySection(
 ) {
     PlayerMenuPrimaryActions(
         actions =
-            aboutCommunityLinks.map { link ->
+        aboutCommunityLinks.filter { it.kind != AboutCommunityLinkKind.TELEGRAM }.map { link ->
                 PlayerMenuAction(
                     icon =
                         when (link.kind) {
