@@ -679,7 +679,7 @@ fun MetrolistApp(
             }
         }
 
-        SupportPrompt()
+       // SupportPrompt()
 
         PopupContent(updatePrompt) { release ->
             AlertDialog(
