@@ -163,7 +163,7 @@ fun AppIconSelectorDialog(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        items(listOf(AppIcon.ORIGINAL), key = { it.name }) { icon ->
+                        items(AppIcon.entries.take(10), key = { it.name }) { icon ->
                             val isSelected = icon == selectedIcon
                             Column(
                                 modifier =
