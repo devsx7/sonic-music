@@ -308,7 +308,7 @@ fun AboutScreen(
             }
 
             Text(
-                text = "Based on Metrolist by Mo Agamy \u00b7 GPL-3.0",
+                text = "Based on Sonic Music by Noelix \u00b7 GPL-3.0",
                 style = MaterialTheme.typography.bodyMedium,
                 textAlign = TextAlign.Center,
                 color = colorScheme.onSurfaceVariant,
