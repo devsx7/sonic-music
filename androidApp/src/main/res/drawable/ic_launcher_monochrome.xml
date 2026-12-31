@@ -1,17 +1,15 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:height="108dp"
     android:width="108dp"
-    android:viewportWidth="30.0"
-    android:viewportHeight="32.0">
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
     <group
-        android:scaleX="0.47"
-        android:scaleY="0.5"
-        android:translateX="7.8"
-        android:translateY="8.0">
+        android:translateX="-6.3"
+        android:translateY="-5.9"
+        android:scaleX="0.095"
+        android:scaleY="0.095">
         <path
-            android:fillColor="#00000000"
-            android:pathData="M9.5,15.5L3.707,21.293C3.317,21.684 3.317,22.317 3.707,22.707L9.293,28.293C9.683,28.684 10.317,28.684 10.707,28.293L16.707,22.293C16.895,22.105 17,21.851 17,21.586V4.468C17,3.578 18.074,3.132 18.705,3.759L28,13"
-            android:strokeColor="#FF000000"
-            android:strokeWidth="5.0" />
+            android:fillColor="@color/ic_launcher_glyph"
+            android:pathData="M575,694 L573,470 Q574,432 618,421 L885,350 Q932,340 932,385 L932,690 C930,760 850,825 778,825 C730,825 697,790 697,752 C697,690 770,628 845,628 Q870,628 888,636 L888,492 Q887,475 868,479 L638,536 Q622,540 622,555 L623,765 C623,845 535,913 446,913 C385,913 338,872 338,820 C338,745 420,677 505,677 Q545,677 575,694 Z" />
     </group>
 </vector>
