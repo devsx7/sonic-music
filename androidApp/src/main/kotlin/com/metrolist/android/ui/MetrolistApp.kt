@@ -1538,7 +1538,7 @@ fun MetrolistApp(
                                                         title =
                                                             when (displayedTopBarRoute) {
                                                                 Screen.Home -> {
-                                                                    stringResource(Res.string.home)
+                                                                    stringResource(Res.string.Sonic Music)
                                                                 }
 
                                                                 Screen.Library -> {
