@@ -109,6 +109,7 @@ import coil3.request.ImageRequest
 import coil3.request.SuccessResult
 import coil3.request.allowHardware
 import coil3.toBitmap
+import com.metrolist.shared.ui.navigation.LocalGlassEffect
 import com.metrolist.android.LocalListenTogetherManager
 import com.metrolist.android.LocalPlaylistAdder
 import com.metrolist.android.playback.LocalPlayerConnection
@@ -690,6 +691,13 @@ internal fun MiniPlayerCard(
             16.dp
         }
 
+    // Glass only replaces the default background, not the artwork, gradient or black styles.
+    val glass =
+        LocalGlassEffect.current?.takeIf {
+            !useDesktopLayout && !useBlurMiniPlayer && !useGradientMiniPlayer && !useSolidBlackMiniPlayer
+        }
+    val glassPanel = glass?.panel?.invoke(RoundedCornerShape(cornerRadius), backgroundColor.copy(alpha = 0.35f))
+
     PlayerSheetSurface(
         modifier =
             modifier
@@ -707,6 +715,7 @@ internal fun MiniPlayerCard(
                     scaleX = animatedScale.value
                     scaleY = animatedScale.value
                 }.clip(RoundedCornerShape(cornerRadius))
+                .then(glassPanel ?: Modifier)
                 .then(if (!isTv && focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
                 .focusProperties { canFocus = !isTv }
                 .testTag("mini_player_card")
@@ -745,8 +754,8 @@ internal fun MiniPlayerCard(
                         }
                 },
         cornerRadius = cornerRadius,
-        elevation = 8.dp,
-        color = backgroundColor,
+        elevation = if (glass != null) 0.dp else 8.dp,
+        color = if (glass != null) Color.Transparent else backgroundColor,
         border =
             if (isModern) {
                 BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
