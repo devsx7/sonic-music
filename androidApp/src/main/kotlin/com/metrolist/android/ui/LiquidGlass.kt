@@ -40,7 +40,11 @@ internal fun rememberLiquidGlass(): GlassEffect? {
                                 blur(3.dp.toPx())
                                 lens(16.dp.toPx(), 32.dp.toPx())
                             },
-                            onDrawSurface = { drawRect(tint) },
+                            onDrawSurface = {
+                                // Read while drawing, so the slider updates the glass at once. 0.35 is the callers' normal tint.
+                                val opacity = 1f - Settings.shared.liquidGlassTransparency / 100f
+                                drawRect(tint.copy(alpha = (opacity + tint.alpha - 0.35f).coerceIn(0f, 1f)))
+                            },
                         )
                     },
                 )
