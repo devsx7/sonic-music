@@ -485,6 +485,7 @@ val standardBenchmarkImplementation = configurations.create("standardBenchmarkIm
 
 dependencies {
     implementation(project(":shared"))
+    implementation("io.github.kyant0:backdrop:2.0.2")
 
     implementation(libs.activity)
     implementation(libs.androidx.exifinterface)
