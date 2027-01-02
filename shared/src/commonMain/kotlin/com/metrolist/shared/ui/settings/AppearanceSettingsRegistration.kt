@@ -501,6 +501,14 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                 ) { settings.floatingNavBar = it }
                 if (host.platform == SettingsPlatform.ANDROID) {
                     switch(
+                        id = "liquidGlass",
+                        title = "Liquid glass",
+                        description = "Glass look for the floating navigation bar and mini player. Needs Android 12 or newer.",
+                        checked = settings.liquidGlass,
+                    ) { settings.liquidGlass = it }
+                }
+                if (host.platform == SettingsPlatform.ANDROID) {
+                    switch(
                         id = "floatingTopBar",
                         title = stringResource(Res.string.appearance_floating_top_bar),
                         description = stringResource(Res.string.appearance_floating_top_bar_description),
