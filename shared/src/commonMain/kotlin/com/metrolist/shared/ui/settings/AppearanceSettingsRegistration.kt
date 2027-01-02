@@ -506,6 +506,16 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                         description = "Glass look for the floating navigation bar and mini player. Needs Android 12 or newer.",
                         checked = settings.liquidGlass,
                     ) { settings.liquidGlass = it }
+                    slider(
+                        id = "liquidGlassTransparency",
+                        title = "Glass transparency",
+                        description = "Higher is clearer. Lower makes text easier to read.",
+                        value = settings.liquidGlassTransparency,
+                        range = 10f..90f,
+                        steps = 15,
+                        enabled = settings.liquidGlass,
+                        valueFormatter = { "${it.toInt()}%" },
+                    ) { settings.liquidGlassTransparency = it }
                 }
                 if (host.platform == SettingsPlatform.ANDROID) {
                     switch(
