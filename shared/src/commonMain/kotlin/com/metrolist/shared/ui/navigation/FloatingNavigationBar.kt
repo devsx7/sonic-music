@@ -2,6 +2,7 @@
 
 package com.metrolist.shared.ui.navigation
 
+import androidx.compose.ui.graphics.Color
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.spring
@@ -107,6 +108,9 @@ private fun <T> FloatingNavigationBar(
     val pillItems = items.filter { it.key != separateKey }
     val separateItem = items.firstOrNull { it.key == separateKey }
 
+    val glass = LocalGlassEffect.current
+    val surfaceTint = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.35f)
+
     Row(
         modifier =
             modifier
@@ -117,11 +121,15 @@ private fun <T> FloatingNavigationBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Surface(
-            modifier = Modifier.wrapContentWidth().height(FloatingBarHeight),
+            modifier =
+                Modifier
+                    .wrapContentWidth()
+                    .height(FloatingBarHeight)
+                    .then(glass?.panel?.invoke(CircleShape, surfaceTint) ?: Modifier),
             shape = CircleShape,
-            color = MaterialTheme.colorScheme.surfaceContainer,
+            color = if (glass != null) Color.Transparent else MaterialTheme.colorScheme.surfaceContainer,
             contentColor = MaterialTheme.colorScheme.onSurface,
-            shadowElevation = FloatingBarShadow,
+            shadowElevation = if (glass != null) 0.dp else FloatingBarShadow,
         ) {
             Row(
                 modifier = Modifier.wrapContentWidth().padding(horizontal = 8.dp),
@@ -151,11 +159,15 @@ private fun <T> FloatingNavigationBar(
             )
             Surface(
                 onClick = { onSelect(separateItem.key) },
-                modifier = Modifier.size(FloatingBarHeight).then(itemModifier(separateItem.key)),
+                modifier =
+                    Modifier
+                        .size(FloatingBarHeight)
+                        .then(glass?.panel?.invoke(CircleShape, if (selected) container.copy(alpha = 0.6f) else surfaceTint) ?: Modifier)
+                        .then(itemModifier(separateItem.key)),
                 shape = CircleShape,
-                color = container,
+                color = if (glass != null) Color.Transparent else container,
                 contentColor = content,
-                shadowElevation = FloatingBarShadow,
+                shadowElevation = if (glass != null) 0.dp else FloatingBarShadow,
             ) {
                 Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                     Icon(
