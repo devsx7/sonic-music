@@ -12,6 +12,7 @@ import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.effects.blur
 import com.kyant.backdrop.effects.lens
 import com.kyant.backdrop.effects.vibrancy
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.navigation.GlassEffect
 
 /** Blur needs Android 12; the edge bending also needs Android 13. */
@@ -23,8 +24,9 @@ internal fun rememberLiquidGlass(): GlassEffect? {
             drawRect(background)
             drawContent()
         }
-    return remember(backdrop) {
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+    val enabled = Settings.shared.liquidGlass
+    return remember(backdrop, enabled) {
+            if (!enabled || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
                 null
             } else {
                 GlassEffect(
